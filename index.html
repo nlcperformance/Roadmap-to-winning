@@ -1,0 +1,425 @@
+<!-- Chosen Palette: Newman Glass Dark (Black #050505, Red #dc2626, White #ffffff) -->
+<!-- Application Structure Plan: Designed as a motivational player dashboard. It leads with a massive projected outcome table to immediately show them "what could be." It then splits into two pillars: 1. The Defensive Foundation (Donut Chart & Stats showing the Hannibal V2 impact) and 2. The Kill Zone Multiplier (Line Chart showing the compounding effect of attacking efficiency). The glassmorphism UI makes the data feel premium and modern. -->
+<!-- Visualization & Content Choices:
+1. Projected League Table -> Goal: Organize/Rank -> Viz: HTML Table -> Justification: The most direct way for players to see their theoretical climb up the actual ACE Women's ladder. NO SVG.
+2. The Defensive Leap -> Goal: Inform/Compare -> Viz: Chart.js Donut Chart -> Justification: Visually demonstrates the massive 84.5% win rate dominance achieved by the Hannibal V2 system. NO SVG.
+3. Kill Zone Escalation -> Goal: Change/Trend -> Viz: Chart.js Line/Area Chart -> Justification: Perfect for showing a continuous trajectory/escalation as efficiency increases from +5% to +15%. NO SVG. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newman Academy: The Championship Roadmap</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        newman: {
+                            black: '#050505',
+                            dark: '#111111',
+                            red: '#dc2626',
+                            white: '#ffffff',
+                            glass: 'rgba(255, 255, 255, 0.03)',
+                            border: 'rgba(255, 255, 255, 0.08)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Impact', 'Arial Black', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(220, 38, 38, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-panel {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        .table-row-highlight {
+            background: linear-gradient(90deg, rgba(220,38,38,0.2) 0%, rgba(220,38,38,0) 100%);
+            border-left: 4px solid #dc2626;
+        }
+
+        .unicode-icon {
+            font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-newman-red selection:text-white pb-20">
+
+    <!-- Header -->
+    <header class="pt-12 pb-8 px-6 max-w-7xl mx-auto border-b border-newman-border mb-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-3 h-3 bg-newman-red rounded-full animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Player Briefing</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tighter uppercase leading-none">
+                    <span class="text-white">The</span> <span class="text-newman-red">Roadmap</span>
+                </h1>
+                <p class="text-slate-400 mt-4 max-w-2xl text-lg">
+                    We ran the math. Here is exactly what happens to our league standing when we deploy the <strong class="text-white">Hannibal V2 Defense</strong> and increase our <strong class="text-white">Kill Zone Efficiency</strong>.
+                </p>
+            </div>
+            <div class="text-right bg-newman-glass border border-newman-border p-4 rounded-xl">
+                <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-1">Target End State</p>
+                <p class="text-2xl font-black text-newman-red uppercase tracking-tight">Title Contention</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 space-y-12">
+
+        <!-- THE LADDER (Table) -->
+        <section class="glass-panel rounded-3xl p-6 md:p-10">
+            <h2 class="text-2xl font-black uppercase tracking-tight mb-2">The Ascent: Projected ACE Table</h2>
+            <p class="text-slate-400 text-sm mb-6 max-w-3xl">
+                This table maps our potential climb. It compares our current 8th place reality against the theoretical heights we reach by fixing the defense (Hannibal Baseline) and sharpening the attack (+15% Kill Zone).
+            </p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="border-b border-newman-border text-xs uppercase tracking-widest text-slate-500">
+                            <th class="py-4 px-4 font-bold">Pos</th>
+                            <th class="py-4 px-4 font-bold">Club</th>
+                            <th class="py-4 px-4 font-bold text-center">P</th>
+                            <th class="py-4 px-4 font-bold text-center">W</th>
+                            <th class="py-4 px-4 font-bold text-center">L</th>
+                            <th class="py-4 px-4 font-bold text-center text-newman-red text-base">PTS</th>
+                            <th class="py-4 px-4 font-bold text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <!-- Projected Newman -->
+                        <tr class="table-row-highlight border-b border-newman-border/50 transition-colors">
+                            <td class="py-4 px-4 font-black text-white">1</td>
+                            <td class="py-4 px-4 font-bold text-white flex items-center gap-2">
+                                Newman <span class="text-[10px] bg-newman-red px-2 py-0.5 rounded uppercase">Projected: Hannibal + 15% Kill Zone</span>
+                            </td>
+                            <td class="py-4 px-4 text-center text-slate-300">9</td>
+                            <td class="py-4 px-4 text-center text-slate-300">8</td>
+                            <td class="py-4 px-4 text-center text-slate-300">1</td>
+                            <td class="py-4 px-4 text-center font-black text-xl text-newman-red">44</td>
+                            <td class="py-4 px-4 text-right font-bold text-white uppercase text-xs">Title Favorites</td>
+                        </tr>
+                        <!-- Hartpury -->
+                        <tr class="border-b border-newman-border hover:bg-newman-glass transition-colors text-slate-400">
+                            <td class="py-4 px-4">2</td>
+                            <td class="py-4 px-4 font-medium text-slate-300">Hartpury ACE Women</td>
+                            <td class="py-4 px-4 text-center">8</td>
+                            <td class="py-4 px-4 text-center">7</td>
+                            <td class="py-4 px-4 text-center">1</td>
+                            <td class="py-4 px-4 text-center font-bold text-white">37</td>
+                            <td class="py-4 px-4 text-right text-xs">Current Leader</td>
+                        </tr>
+                        <!-- Exeter -->
+                        <tr class="border-b border-newman-border hover:bg-newman-glass transition-colors text-slate-400">
+                            <td class="py-4 px-4">3</td>
+                            <td class="py-4 px-4 font-medium text-slate-300">Exeter College ACE Women</td>
+                            <td class="py-4 px-4 text-center">8</td>
+                            <td class="py-4 px-4 text-center">7</td>
+                            <td class="py-4 px-4 text-center">1</td>
+                            <td class="py-4 px-4 text-center font-bold text-white">35</td>
+                            <td class="py-4 px-4 text-right text-xs">Top 3 Contender</td>
+                        </tr>
+                        <!-- Projected Baseline Newman -->
+                        <tr class="border-b border-newman-border hover:bg-newman-glass transition-colors">
+                            <td class="py-4 px-4 font-bold text-slate-400">4</td>
+                            <td class="py-4 px-4 font-bold text-slate-300 flex items-center gap-2">
+                                Newman <span class="text-[10px] bg-slate-700 text-white px-2 py-0.5 rounded uppercase">Projected: Hannibal Only</span>
+                            </td>
+                            <td class="py-4 px-4 text-center text-slate-400">9</td>
+                            <td class="py-4 px-4 text-center text-slate-400">7</td>
+                            <td class="py-4 px-4 text-center text-slate-400">2</td>
+                            <td class="py-4 px-4 text-center font-bold text-lg text-slate-200">35</td>
+                            <td class="py-4 px-4 text-right font-bold text-slate-400 uppercase text-xs">Defensive Fix</td>
+                        </tr>
+                        <!-- Skip some rows for visual brevity -->
+                        <tr class="border-b border-newman-border text-slate-600">
+                            <td colspan="7" class="py-2 px-4 text-center text-xs tracking-widest">... Middle of Table ...</td>
+                        </tr>
+                        <!-- Current Newman -->
+                        <tr class="bg-newman-glass border-b border-newman-border text-slate-500 opacity-70">
+                            <td class="py-4 px-4 font-bold">8</td>
+                            <td class="py-4 px-4 font-bold flex items-center gap-2">
+                                Newman <span class="text-[10px] bg-slate-800 text-slate-400 border border-slate-600 px-2 py-0.5 rounded uppercase">Current Reality</span>
+                            </td>
+                            <td class="py-4 px-4 text-center">9</td>
+                            <td class="py-4 px-4 text-center">2</td>
+                            <td class="py-4 px-4 text-center">7</td>
+                            <td class="py-4 px-4 text-center font-bold">12</td>
+                            <td class="py-4 px-4 text-right text-xs uppercase">Baseline</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THE TWO PILLARS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Pillar 1: Defense -->
+            <section class="glass-panel rounded-3xl p-8 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl unicode-icon">🛡️</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight text-white">Step 1: Set the Floor</h3>
+                </div>
+                <p class="text-slate-400 text-sm mb-6">
+                    We currently leak 309 points. By adopting Hannibal V2 (Upright Ruck Pressure + Connected Line), we plug the leak. The simulation proves this dominates the opposition.
+                </p>
+
+                <div class="chart-container mb-6 flex-1">
+                    <canvas id="defenseChart"></canvas>
+                </div>
+                
+                <div class="bg-newman-dark rounded-xl p-5 border border-newman-border text-center">
+                    <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-1">Defensive Impact</p>
+                    <p class="text-lg font-medium text-white">Lifts us from <span class="text-slate-400">12 pts</span> to <span class="text-newman-red font-black text-2xl">35 pts</span></p>
+                </div>
+            </section>
+
+            <!-- Pillar 2: Attack -->
+            <section class="glass-panel rounded-3xl p-8 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl unicode-icon">⚔️</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight text-white">Step 2: Set the Ceiling</h3>
+                </div>
+                <p class="text-slate-400 text-sm mb-6">
+                    Defense gets us to the Top 3. Converting in the <strong>Kill Zone (Opponent 22m)</strong> wins the league. This is the compounding effect of ruthless attacking efficiency.
+                </p>
+
+                <div class="chart-container mb-6 flex-1">
+                    <canvas id="attackChart"></canvas>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-newman-dark rounded-lg p-3 text-center border border-newman-border">
+                        <span class="block text-white font-black">+5%</span>
+                        <span class="text-[10px] uppercase text-slate-400">Wins Secured</span>
+                    </div>
+                    <div class="bg-newman-dark rounded-lg p-3 text-center border border-newman-border border-b-2 border-b-newman-red">
+                        <span class="block text-white font-black">+10%</span>
+                        <span class="text-[10px] uppercase text-slate-400">Bonus Pts Start</span>
+                    </div>
+                    <div class="bg-newman-red/20 rounded-lg p-3 text-center border border-newman-red/50">
+                        <span class="block text-newman-red font-black">+15%</span>
+                        <span class="text-[10px] uppercase text-white font-bold">Title Pace</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="mt-16 py-8 border-t border-newman-border text-center bg-black/50">
+        <p class="text-xs text-slate-600 uppercase tracking-[0.2em] font-bold">Newman Rugby Academy • Player Briefing Dashboard</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Global Chart.js Styling
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = "'Inter', 'system-ui', 'sans-serif'";
+
+            // Label Wrapping Function (Required: <= 16 chars per line)
+            function wrapLabels(labelsArray) {
+                return labelsArray.map(label => {
+                    if (label.length <= 16) return label;
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + word).length > 16) {
+                            if (currentLine.trim() !== '') lines.push(currentLine.trim());
+                            currentLine = word + ' ';
+                        } else {
+                            currentLine += word + ' ';
+                        }
+                    });
+                    if (currentLine.trim() !== '') lines.push(currentLine.trim());
+                    return lines;
+                });
+            }
+
+            // EXACT Tooltip configuration required by constraints
+            const requiredTooltipConfig = {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            };
+
+            // --- 1. DEFENSE DONUT CHART ---
+            const ctxDefense = document.getElementById('defenseChart').getContext('2d');
+            const rawDefLabels = ['Simulated Wins (Hannibal V2)', 'Losses (Threats)'];
+
+            new Chart(ctxDefense, {
+                type: 'doughnut',
+                data: {
+                    labels: wrapLabels(rawDefLabels),
+                    datasets: [{
+                        data: [84.5, 15.5],
+                        backgroundColor: [
+                            '#dc2626', // Newman Red
+                            '#1f2937'  // Slate 800
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#050505' // Match background
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#e2e8f0',
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            ...requiredTooltipConfig,
+                            backgroundColor: 'rgba(17,17,17,0.9)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#e2e8f0',
+                            borderColor: 'rgba(255,255,255,0.1)',
+                            borderWidth: 1
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'textCenter',
+                    beforeDraw: function(chart) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+                        ctx.restore();
+                        var fontSize = (height / 114).toFixed(2);
+                        ctx.font = "900 " + fontSize + "em Inter";
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#ffffff";
+                        var text = "84.5%",
+                            textX = Math.round((width - ctx.measureText(text).width) / 2),
+                            textY = height / 2.3; // Offset slightly for legend
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+            });
+
+            // --- 2. ATTACK LINE/AREA CHART ---
+            const ctxAttack = document.getElementById('attackChart').getContext('2d');
+            const rawAttackLabels = ['Current', 'Hannibal Only', '+5% Kill Zone', '+10% Kill Zone', '+15% Kill Zone'];
+            
+            const gradientLine = ctxAttack.createLinearGradient(0, 0, 0, 400);
+            gradientLine.addColorStop(0, 'rgba(220, 38, 38, 0.4)');
+            gradientLine.addColorStop(1, 'rgba(220, 38, 38, 0.0)');
+
+            new Chart(ctxAttack, {
+                type: 'line',
+                data: {
+                    labels: wrapLabels(rawAttackLabels),
+                    datasets: [{
+                        label: 'Projected League Points',
+                        data: [12, 35, 37, 40, 44],
+                        borderColor: '#dc2626',
+                        backgroundColor: gradientLine,
+                        borderWidth: 3,
+                        pointBackgroundColor: ['#1f2937', '#ffffff', '#ffffff', '#ffffff', '#dc2626'],
+                        pointBorderColor: '#dc2626',
+                        pointBorderWidth: 2,
+                        pointRadius: [4, 5, 5, 5, 8],
+                        pointHoverRadius: 10,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            ...requiredTooltipConfig,
+                            backgroundColor: 'rgba(17,17,17,0.9)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#dc2626',
+                            bodyFont: { weight: 'bold', size: 16 },
+                            borderColor: 'rgba(220,38,38,0.3)',
+                            borderWidth: 1,
+                            displayColors: false,
+                            callbacks: {
+                                ...requiredTooltipConfig.callbacks,
+                                label: function(context) {
+                                    return context.parsed.y + ' Points';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: false,
+                            min: 10,
+                            max: 50,
+                            grid: { color: 'rgba(255,255,255,0.05)' }, 
+                            ticks: { color: '#64748b', stepSize: 10 } 
+                        },
+                        x: { 
+                            grid: { display: false }, 
+                            ticks: { color: '#94a3b8', font: { size: 10 } } 
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
